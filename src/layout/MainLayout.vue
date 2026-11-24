@@ -18,6 +18,14 @@
           <el-icon><User /></el-icon>
           <span>用户管理</span>
         </el-menu-item>
+        <el-menu-item index="/events">
+          <el-icon><Warning /></el-icon>
+          <span>异常事件</span>
+        </el-menu-item>
+        <el-menu-item index="/notifications">
+          <el-icon><Bell /></el-icon>
+          <span>通知记录</span>
+        </el-menu-item>
         <el-menu-item index="/audit-logs">
           <el-icon><Document /></el-icon>
           <span>审计日志</span>

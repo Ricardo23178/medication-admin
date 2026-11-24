@@ -24,6 +24,18 @@ const routes = [
         meta: { title: '用户管理' },
       },
       {
+        path: 'events',
+        name: 'Events',
+        component: () => import('../views/Events.vue'),
+        meta: { title: '异常事件' },
+      },
+      {
+        path: 'notifications',
+        name: 'Notifications',
+        component: () => import('../views/Notifications.vue'),
+        meta: { title: '通知记录' },
+      },
+      {
         path: 'audit-logs',
         name: 'AuditLogs',
         component: () => import('../views/AuditLogs.vue'),

@@ -25,6 +25,16 @@ export function adminUserStatus(id, data) {
   return request.patch(`/admin/users/${id}/status`, data)
 }
 
+// 异常事件
+export function adminEvents(params) {
+  return request.get('/admin/events', { params })
+}
+
+// 通知记录
+export function adminNotifications(params) {
+  return request.get('/admin/notifications', { params })
+}
+
 // 审计日志
 export function adminAuditLogs(params) {
   return request.get('/admin/audit-logs', { params })

@@ -19,6 +19,8 @@
 | 登录 | `views/Login.vue` | 调用 `/api/auth/login`，校验 `role === 'ADMIN'`，非管理员拒绝进入 |
 | 数据概览 | `views/Overview.vue` | 用户总数 / 启用用户 / 提醒任务 / 未关闭异常事件 / 待发通知 / 失败通知 |
 | 用户管理 | `views/Users.vue` | 用户分页列表、关键词搜索、状态筛选、封禁 / 启用（需填写操作原因） |
+| 异常事件 | `views/Events.vue` | 全平台异常事件分页列表、按状态筛选（未处理 / 已通知 / 已知晓 / 已关闭）、状态机时间轨迹 |
+| 通知记录 | `views/Notifications.vue` | 站内通知分页列表、按发送状态筛选（待发送 / 已送达 / 失败 / 已取消）、重试次数 |
 | 审计日志 | `views/AuditLogs.vue` | 管理员操作留痕：操作人、操作类型、目标类型、目标 ID、原因、时间 |
 
 > 管理端的写操作（封禁 / 启用）会由后端写入 `admin_audit_log`，可在「审计日志」页查询，满足可追溯要求。
@@ -45,6 +47,8 @@ medication-admin/
         ├── Login.vue
         ├── Overview.vue
         ├── Users.vue
+        ├── Events.vue
+        ├── Notifications.vue
         └── AuditLogs.vue
 ```
 
@@ -100,6 +104,8 @@ npm run preview    # 本地预览构建产物
 | GET | `/api/admin/overview` | 数据概览统计 |
 | GET | `/api/admin/users` | 用户列表（`page` / `size` / `keyword` / `status`） |
 | PATCH | `/api/admin/users/{id}/status` | 封禁 / 启用（body 含 `status`、`reason`、`version`） |
+| GET | `/api/admin/events` | 异常事件列表（`status` / `page` / `pageSize`） |
+| GET | `/api/admin/notifications` | 通知记录列表（`status` / `page` / `pageSize`） |
 | GET | `/api/admin/audit-logs` | 审计日志（`page` / `size` / `action`） |
 
 ## 说明
