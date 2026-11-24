@@ -1,0 +1,31 @@
+import request from './request'
+
+// 登录
+export function login(data) {
+  return request.post('/auth/login', data)
+}
+
+// 管理员身份信息
+export function adminMe() {
+  return request.get('/admin/me')
+}
+
+// 统计总览
+export function adminOverview() {
+  return request.get('/admin/overview')
+}
+
+// 用户列表
+export function adminUsers(params) {
+  return request.get('/admin/users', { params })
+}
+
+// 封禁/启用用户
+export function adminUserStatus(id, data) {
+  return request.patch(`/admin/users/${id}/status`, data)
+}
+
+// 审计日志
+export function adminAuditLogs(params) {
+  return request.get('/admin/audit-logs', { params })
+}
