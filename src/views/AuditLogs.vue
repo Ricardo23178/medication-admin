@@ -4,8 +4,7 @@
       <!-- 筛选 -->
       <div class="toolbar">
         <el-select v-model="query.action" placeholder="操作类型" clearable style="width: 180px">
-          <el-option label="用户封禁/启用" value="USER_STATUS" />
-          <el-option label="配置更新" value="SETTING_UPDATE" />
+          <el-option v-for="(item, key) in ACTION_MAP" :key="key" :label="item.label" :value="key" />
         </el-select>
         <el-button type="primary" @click="search">查询</el-button>
       </div>
@@ -15,8 +14,8 @@
         <el-table-column prop="operatorId" label="操作人ID" width="100" />
         <el-table-column prop="action" label="操作类型" min-width="140">
           <template #default="{ row }">
-            <el-tag size="small" :type="row.action === 'USER_STATUS' ? 'warning' : 'info'">
-              {{ row.action === 'USER_STATUS' ? '用户封禁/启用' : '配置更新' }}
+            <el-tag size="small" :type="actionOf(row.action).type">
+              {{ actionOf(row.action).label }}
             </el-tag>
           </template>
         </el-table-column>
@@ -43,6 +42,17 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { adminAuditLogs } from '../api/admin'
+
+// 审计动作字典：新增动作只改这里，模板与筛选下拉自动同步
+const ACTION_MAP = {
+  USER_STATUS: { label: '用户封禁/启用', type: 'warning' },
+  SETTING_UPDATE: { label: '配置更新', type: 'info' },
+  MEDICINE_STATUS: { label: '药品停用/启用', type: 'danger' },
+}
+
+function actionOf(action) {
+  return ACTION_MAP[action] || { label: action, type: 'info' }
+}
 
 const loading = ref(false)
 const list = ref([])

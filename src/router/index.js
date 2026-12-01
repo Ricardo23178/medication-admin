@@ -24,6 +24,12 @@ const routes = [
         meta: { title: '用户管理' },
       },
       {
+        path: 'medicines',
+        name: 'Medicines',
+        component: () => import('../views/Medicines.vue'),
+        meta: { title: '药品档案' },
+      },
+      {
         path: 'events',
         name: 'Events',
         component: () => import('../views/Events.vue'),

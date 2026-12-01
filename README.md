@@ -2,6 +2,24 @@
 
 基于 **Vue 3 + Vite + Element Plus** 实现的平台管理端，面向「平台管理员」角色，与 HarmonyOS 客户端、Spring Boot 后端共同构成系统的三层架构。
 
+## 界面预览
+
+**药品档案**（管理端核心业务页，支持关键词 / 状态筛选、分页、详情查看与停用）
+
+<img src="docs/screenshots/02-medicines-list.png" width="760" alt="药品档案列表">
+
+**药品详情**（只读抽屉，底部标注管理端的操作边界）
+
+<img src="docs/screenshots/03-medicine-detail.png" width="500" alt="药品档案详情">
+
+**审计日志**（停用操作自动留痕，与状态变更同事务写入）
+
+<img src="docs/screenshots/04-audit-logs.png" width="760" alt="审计日志">
+
+**登录页**
+
+<img src="docs/screenshots/01-login.jpg" width="760" alt="登录页">
+
 ## 技术栈
 
 | 类别 | 选型 |
@@ -19,6 +37,7 @@
 | 登录 | `views/Login.vue` | 调用 `/api/auth/login`，校验 `role === 'ADMIN'`，非管理员拒绝进入 |
 | 数据概览 | `views/Overview.vue` | 用户总数 / 启用用户 / 提醒任务 / 未关闭异常事件 / 待发通知 / 失败通知 |
 | 用户管理 | `views/Users.vue` | 用户分页列表、关键词搜索、状态筛选、封禁 / 启用（需填写操作原因） |
+| 药品档案 | `views/Medicines.vue` | 全平台药品分页列表、按药品名 / 账号 / 昵称搜索、按启用状态筛选、详情抽屉、停用 / 启用（需填写操作原因） |
 | 异常事件 | `views/Events.vue` | 全平台异常事件分页列表、按状态筛选（未处理 / 已通知 / 已知晓 / 已关闭）、状态机时间轨迹 |
 | 通知记录 | `views/Notifications.vue` | 站内通知分页列表、按发送状态筛选（待发送 / 已送达 / 失败 / 已取消）、重试次数 |
 | 审计日志 | `views/AuditLogs.vue` | 管理员操作留痕：操作人、操作类型、目标类型、目标 ID、原因、时间 |
@@ -32,6 +51,8 @@ medication-admin/
 ├── index.html
 ├── vite.config.js          # 开发代理：/api -> 127.0.0.1:8080
 ├── package.json
+├── docs/
+│   └── screenshots/        # README 界面截图
 └── src/
     ├── main.js             # 应用入口：Element Plus + Router
     ├── App.vue
@@ -47,6 +68,7 @@ medication-admin/
         ├── Login.vue
         ├── Overview.vue
         ├── Users.vue
+        ├── Medicines.vue
         ├── Events.vue
         ├── Notifications.vue
         └── AuditLogs.vue
@@ -104,6 +126,8 @@ npm run preview    # 本地预览构建产物
 | GET | `/api/admin/overview` | 数据概览统计 |
 | GET | `/api/admin/users` | 用户列表（`page` / `size` / `keyword` / `status`） |
 | PATCH | `/api/admin/users/{id}/status` | 封禁 / 启用（body 含 `status`、`reason`、`version`） |
+| GET | `/api/admin/medicines` | 药品档案列表（`keyword` / `enabled` / `page` / `pageSize`） |
+| PATCH | `/api/admin/medicines/{id}/status` | 停用 / 启用（body 含 `status`、`reason`） |
 | GET | `/api/admin/events` | 异常事件列表（`status` / `page` / `pageSize`） |
 | GET | `/api/admin/notifications` | 通知记录列表（`status` / `page` / `pageSize`） |
 | GET | `/api/admin/audit-logs` | 审计日志（`page` / `size` / `action`） |
@@ -112,3 +136,4 @@ npm run preview    # 本地预览构建产物
 
 - 本系统仅对既有用药信息进行记录与提醒，**不提供疾病诊断、处方、剂量调整或药物替代等医疗建议**。
 - 管理端定位为「平台运营层」，不参与具体用药业务，只负责账号状态管理与数据总览。
+- **药品档案采用「只读 + 停用」模型**：药品名称、规格、剂量由用户自行录入，管理端不提供新增与编辑接口。原因是一旦管理员可代为修改用药信息，平台将事实上成为用药建议的提供方，责任边界不清。停用操作必须填写原因，并与审计记录在同一事务内写入。

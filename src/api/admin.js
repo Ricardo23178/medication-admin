@@ -25,6 +25,16 @@ export function adminUserStatus(id, data) {
   return request.patch(`/admin/users/${id}/status`, data)
 }
 
+// 药品档案（管理端只读 + 停用）
+export function adminMedicines(params) {
+  return request.get('/admin/medicines', { params })
+}
+
+// 停用 / 启用药品
+export function adminMedicineStatus(id, data) {
+  return request.patch(`/admin/medicines/${id}/status`, data)
+}
+
 // 异常事件
 export function adminEvents(params) {
   return request.get('/admin/events', { params })

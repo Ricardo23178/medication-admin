@@ -18,6 +18,10 @@
           <el-icon><User /></el-icon>
           <span>用户管理</span>
         </el-menu-item>
+        <el-menu-item index="/medicines">
+          <el-icon><FirstAidKit /></el-icon>
+          <span>药品档案</span>
+        </el-menu-item>
         <el-menu-item index="/events">
           <el-icon><Warning /></el-icon>
           <span>异常事件</span>
