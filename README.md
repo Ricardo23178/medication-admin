@@ -4,7 +4,13 @@
 
 ## 界面预览
 
-**药品档案**（管理端核心业务页，支持关键词 / 状态筛选、分页、详情查看与停用）
+管理端共 7 个页面（数据概览 / 用户管理 / 药品档案 / 异常事件 / 通知记录 / 审计日志 / 登录），下面按一条实际操作路径取 4 张：
+
+**登录**（校验 `role === 'ADMIN'`，非管理员拒绝进入）
+
+<img src="docs/screenshots/01-login.jpg" width="760" alt="登录页">
+
+**药品档案**（核心业务页，支持关键词 / 状态筛选、分页、详情查看与停用）
 
 <img src="docs/screenshots/02-medicines-list.png" width="760" alt="药品档案列表">
 
@@ -15,10 +21,6 @@
 **审计日志**（停用操作自动留痕，与状态变更同事务写入）
 
 <img src="docs/screenshots/04-audit-logs.png" width="760" alt="审计日志">
-
-**登录页**
-
-<img src="docs/screenshots/01-login.jpg" width="760" alt="登录页">
 
 ## 技术栈
 
@@ -100,12 +102,9 @@ npm run dev
 
 ### 4. 登录
 
-| 项 | 值 |
-|---|---|
-| 账号 | `admin` |
-| 密码 | `Admin@123` |
+管理员账号 `admin` 由后端 `DataInitializer` 在首次启动时写入（BCrypt 加密存储），初始口令配置在后端 `application-local.yml`，该文件不入库。
 
-> 该密码由后端 `DataInitializer` 初始化写入（BCrypt 加密存储），生产环境请勿沿用默认密码。
+> 本地首次运行时请自行设置一个口令，仓库内不提供任何可直接使用的凭证。
 > 登录成功后 Token 存于 `localStorage`，路由守卫会拦截未登录访问。
 
 ### 5. 生产构建
